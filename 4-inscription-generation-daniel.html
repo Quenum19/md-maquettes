@@ -52,6 +52,15 @@
   .poster-qr img { width: 96px; height: 96px; }
   .poster-qr b { display: block; font-size: 15px; font-family: var(--display); }
   .poster-qr small { font-size: 10.5px; color: var(--muted); word-break: break-all; }
+  .desc { margin: 12px 12px 0; padding: 16px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+  .desc h3 { font-size: 18px; line-height: 1.25; margin-bottom: 8px; color: var(--plum-800); }
+  .desc p { font-size: 12.5px; line-height: 1.55; margin: 0 0 8px; }
+  .facts { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--plum-50); border-radius: 14px; padding: 10px 12px; }
+  .facts div { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink); }
+  .facts .i { color: var(--plum-600); margin-top: 2px; }
+  .facts b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+  .poster .where { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #E6D8EA; margin: -6px 0 12px; }
+  .poster .where .i { color: var(--gold-400); }
   .arrow-mid { align-self: center; color: var(--gold-500); }
   .list-wrap { max-width: 1280px; margin: 0 auto 30px; padding: 0 32px; }
   .list-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px 12px; }
@@ -84,7 +93,17 @@
       <div class="phone-status"><span>09:41</span><span class="sig"><svg class="i i-sm"><use href="#i-zap"/></svg>4G</span></div>
       <div class="phone-url"><svg class="i"><use href="#i-lock"/></svg>registre.lamaisondeladestinee.org</div>
       <div class="phone-body">
-        <div class="ev-hero"><img src="img/generation-daniel.jpg" alt=""><div class="in"><div class="eyebrow">Génération Daniel</div><h2>Culte des leaders et futurs décideurs</h2><div class="ev-meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dim. 20 déc.</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div></div></div>
+        <div class="ev-hero"><img src="img/generation-daniel.jpg" alt=""><div class="in"><div class="eyebrow">Génération Daniel</div><h2>Culte des leaders et futurs décideurs</h2><div class="ev-meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Tous les dimanches</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div></div></div>
+        <div class="desc">
+          <h3>Et si votre carrière devenait votre champ de mission ?</h3>
+          <p>Portez-vous le fardeau de servir le Seigneur au sein des institutions, de la haute administration, du monde des affaires ou aux plus hautes sphères de la gouvernance ? À l’instar de Daniel à Babylone, il est possible d’exercer un leadership d’influence au sommet de l’État tout en demeurant fermement attaché à ses valeurs chrétiennes.</p>
+          <p>Rejoignez Génération Daniel, un culte spécial dédié aux leaders et futurs décideurs. Il s’agit d’un cadre sur mesure pour vous équiper spirituellement, vous propulser et déployer votre potentiel au service de votre commune, de votre nation et de notre continent.</p>
+          <div class="facts">
+            <div><svg class="i i-sm"><use href="#i-calendar"/></svg><span><b>Date</b>Tous les dimanches</span></div>
+            <div><svg class="i i-sm"><use href="#i-clock"/></svg><span><b>Heure</b>De 08h00 à 09h30</span></div>
+            <div><svg class="i i-sm"><use href="#i-pin"/></svg><span><b>Lieu</b>Église La Maison de la Destinée, à côté d’Abidjan Mall, Riviera Bonoumin</span></div>
+          </div>
+        </div>
         <div class="form">
           <h3>Je m’inscris</h3>
           <p class="sub">Moins d’une minute. L’équipe vous recontactera.</p>
@@ -99,7 +118,7 @@
       </div>
       <div class="home-bar"><span></span></div>
     </div></div>
-    <div class="caption"><b>1.</b> Le formulaire, ouvert jusqu’au jour même</div>
+    <div class="caption"><b>1.</b> La page : la description, puis le formulaire</div>
   </div>
 
   <div class="arrow-mid"><svg class="i i-xl"><use href="#i-arrow"/></svg></div>
@@ -112,8 +131,9 @@
         <div class="done"><div class="ring"><span><svg class="i"><use href="#i-check"/></svg></span></div><h2>Merci Ange, c’est noté !</h2><p>Votre inscription au culte Génération Daniel est enregistrée.</p></div>
         <div class="recap">
           <div class="line"><svg class="i"><use href="#i-star"/></svg>Culte<b>Génération Daniel</b></div>
-          <div class="line"><svg class="i"><use href="#i-calendar"/></svg>Date<b>Dim. 20 décembre 2026</b></div>
+          <div class="line"><svg class="i"><use href="#i-calendar"/></svg>Quand<b>Tous les dimanches</b></div>
           <div class="line"><svg class="i"><use href="#i-clock"/></svg>Heure<b>08h00 – 09h30</b></div>
+          <div class="line"><svg class="i"><use href="#i-pin"/></svg>Lieu<b>Riviera Bonoumin</b></div>
         </div>
         <div class="next-steps"><svg class="i i-lg"><use href="#i-phone"/></svg><div><b>Et maintenant ?</b>Un membre de l’équipe Génération Daniel vous appellera prochainement.</div></div>
         <div style="padding:14px"><span class="btn btn-ghost btn-block"><svg class="i"><use href="#i-share"/></svg>Inviter un ami sur WhatsApp</span></div>
@@ -129,8 +149,9 @@
       <div class="poster-in">
         <div class="eyebrow">La Maison de la Destinée présente</div>
         <h2>Génération Daniel</h2>
-        <div class="tagline">Le culte des leaders et futurs décideurs</div>
-        <div class="when"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dim. 20 déc. 2026</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div>
+        <div class="tagline">Et si votre carrière devenait votre champ de mission ?</div>
+        <div class="when"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Tous les dimanches</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div>
+        <div class="where"><svg class="i i-sm"><use href="#i-pin"/></svg>Riviera Bonoumin, à côté d’Abidjan Mall</div>
         <div class="poster-qr"><img src="img/qr-generation-daniel.svg" alt="QR code d’inscription"><div><b>Scannez pour vous inscrire</b><small>registre.newinechurch.org/e/generation-daniel</small></div></div>
       </div>
     </div>

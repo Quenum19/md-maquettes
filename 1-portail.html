@@ -61,13 +61,13 @@
   .pf-body h3 { font-size: 22px; }
   .pf-body p { margin: 0; font-size: 14px; }
   .pf-body .go { margin-top: auto; padding-top: 6px; font-weight: 800; font-size: 13.5px; color: var(--plum-600); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-  .grid5 .pf-img { height: 130px; }
-  .grid5 .pf-body { padding: 14px 14px 16px; gap: 6px; }
-  .grid5 .pf-body h3 { font-size: 18px; }
-  .grid5 .pf-body p { font-size: 13px; }
-  .grid5 .addr { display: block; font-size: 10.5px; letter-spacing: -.01em; font-weight: 700; color: var(--plum-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .grid5 .pf-body .go { font-size: 12.5px; }
+  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid6 .pf-img { height: 160px; }
+  .grid6 .addr { display: block; font-size: 11.5px; font-weight: 700; color: var(--plum-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .accroche { margin: 0; font-family: var(--display); font-style: italic; color: var(--plum-600); font-size: 16px; }
+  .pf-img.logo { background: #fff; border-bottom: 1px solid var(--line); }
+  .pf-img.logo img { object-fit: contain; padding: 22px; }
+  .pf-img.logo::after { display: none; }
   .site-foot { margin-top: 34px; background: linear-gradient(135deg, var(--plum-900), var(--plum-950)); color: #CDB9D3; padding: 26px 40px; display: flex; align-items: center; gap: 16px; font-size: 13px; }
   .site-foot img { width: 56px; height: 56px; object-fit: contain; }
   .site-foot b { color: #fff; font-family: var(--display); font-size: 17px; display: block; }
@@ -97,7 +97,7 @@
     </div>
 
     <div class="hero">
-      <img src="img/louange.jpg" alt="">
+      <img src="img/culte-principal.jpg" alt="" style="object-position:50% 40%">
       <div class="hero-in">
         <div>
           <div class="eyebrow">Un seul domaine, plusieurs maisons</div>
@@ -129,7 +129,8 @@
         <div class="next-body">
           <span class="pill pill-gold" style="align-self:flex-start"><svg class="i i-sm"><use href="#i-star"/></svg>Génération Daniel</span>
           <h3>Culte des leaders et futurs décideurs</h3>
-          <div class="meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dimanche 20 décembre 2026</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span><span><svg class="i i-sm"><use href="#i-briefcase"/></svg>La carrière comme champ de mission</span></div>
+          <p class="accroche">Et si votre carrière devenait votre champ de mission ?</p>
+          <div class="meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Tous les dimanches</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span><span><svg class="i i-sm"><use href="#i-pin"/></svg>Riviera Bonoumin, à côté d’Abidjan Mall</span></div>
         </div>
         <div class="next-cta"><img src="img/qr-generation-daniel.svg" alt="QR code d’inscription"><a class="btn btn-plum btn-sm" href="4-inscription-generation-daniel.html">S’inscrire</a><small>ou scannez le code</small></div>
       </div>
@@ -137,10 +138,11 @@
 
     <div class="sect" id="maisons">
       <div class="sect-h"><h2>Nos cultes</h2></div>
-      <div class="grid5">
-        <a class="card pf" href="4-inscription-generation-daniel.html" style="text-decoration:none"><div class="pf-img"><img src="img/generation-daniel.jpg" alt=""><span class="pill pill-gold tag">Inscriptions</span></div><div class="pf-body"><h3>Génération Daniel</h3><p>Le culte des leaders et futurs décideurs.</p><small class="addr">Inscriptions dans le registre</small><span class="go">S’inscrire<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/louange.jpg" alt="" style="object-position:30% 30%"><span class="pill tag">Site principal</span></div><div class="pf-body"><h3>Culte Principal</h3><p>Le culte de toute l’église.</p><small class="addr">lamaisondeladestinee.org</small><span class="go">Découvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="card pf" href="2-pages-maisons.html" style="text-decoration:none"><div class="pf-img"><img src="img/jeunesse.jpg" alt=""><span class="pill tag">Page</span></div><div class="pf-body"><h3>Jeunesse</h3><p>Le culte de la jeunesse.</p><small class="addr">jeunesse.lamaisondeladestinee.org</small><span class="go">Voir la page<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+      <div class="grid6">
+        <a class="card pf" href="4-inscription-generation-daniel.html" style="text-decoration:none"><div class="pf-img"><img src="img/generation-daniel.jpg" alt=""><span class="pill pill-gold tag">Tous les dimanches</span></div><div class="pf-body"><h3>Génération Daniel</h3><p>Et si votre carrière devenait votre champ de mission ?</p><small class="addr">Inscriptions dans le registre</small><span class="go">S’inscrire<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/culte-principal.jpg" alt=""><span class="pill tag">Site principal</span></div><div class="pf-body"><h3>Culte Principal</h3><p>Le culte de toute l’église.</p><small class="addr">lamaisondeladestinee.org</small><span class="go">Découvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/louange.jpg" alt="" style="object-position:30% 30%"><span class="pill tag">Adoration</span></div><div class="pf-body"><h3>La Voix de la Destinée</h3><p>Un temps d’adoration.</p><small class="addr">Adresse à définir</small><span class="go">Découvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="2-pages-maisons.html" style="text-decoration:none"><div class="pf-img"><img src="img/jeunesse.jpeg" alt=""><span class="pill tag">Page</span></div><div class="pf-body"><h3>Jeunesse</h3><p>Le culte de la jeunesse.</p><small class="addr">jeunesse.lamaisondeladestinee.org</small><span class="go">Voir la page<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
         <a class="card pf" href="2-pages-maisons.html" style="text-decoration:none"><div class="pf-img"><img src="img/english.jpg" alt=""><span class="pill pill-gold tag">EN</span></div><div class="pf-body"><h3>Anglophone</h3><p>La communauté anglophone, en anglais.</p><small class="addr">english.lamaisondeladestinee.org</small><span class="go">See the page<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
         <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/new-wine.jpg" alt=""><span class="pill tag">Site complet</span></div><div class="pf-body"><h3>New Wine</h3><p>L’église des jeunes adultes.</p><small class="addr">newinechurch.org</small><span class="go">Visiter le site<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
       </div>
@@ -149,7 +151,7 @@
     <div class="sect">
       <div class="sect-h"><h2>Nos programmes Impact</h2></div>
       <div class="grid3">
-        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/destiny-impact.jpg" alt="" style="object-position:50% 25%"><span class="pill">destiny-impact.lamaisondeladestinee.org</span><span class="pill pill-dark tag">Site complet</span></div><div class="pf-body"><h3>Destiny Impact</h3><p>Révéler, former et propulser une génération d’Africains conscients de leur potentiel.</p><span class="go">Visiter le site<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img logo"><img src="img/logo-destiny-impact.jpg" alt="Logo Destiny Impact"><span class="pill">destiny-impact.lamaisondeladestinee.org</span><span class="pill pill-dark tag">Site complet</span></div><div class="pf-body"><h3>Destiny Impact</h3><p>Révéler, former et propulser une génération d’Africains conscients de leur potentiel.</p><span class="go">Visiter le site<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
         <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/city-impact.jpg" alt="" style="object-position:50% 25%"><span class="pill">city-impact.lamaisondeladestinee.org</span><span class="pill pill-gold tag">Sur candidature</span></div><div class="pf-body"><h3>City Impact</h3><p>Le mentorat des pasteurs principaux, sur trois ans, en sessions à huis clos.</p><span class="go">Candidater<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
         <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/gospel-impact.jpg" alt=""><span class="pill">gospel-impact.lamaisondeladestinee.org</span></div><div class="pf-body"><h3>Gospel Impact</h3><p>Le parcours missionnaire du disciple : Membre, Mentor, Ministre, Missionnaire.</p><span class="go">Découvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
       </div>
