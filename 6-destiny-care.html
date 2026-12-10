@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette 6 : Destiny Care</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .care { display: grid; grid-template-columns: 300px 1fr; min-height: 640px; }
+  .vlist { border-right: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; }
+  .vlist-h { padding: 14px 16px 10px; }
+  .vlist-h h3 { font-size: 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .vlist-h .search { margin: 0; width: 100%; }
+  .chips { display: flex; gap: 6px; padding: 0 16px 10px; flex-wrap: wrap; }
+  .chips span { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--body); }
+  .chips span.on { background: var(--plum-700); border-color: var(--plum-700); color: #fff; }
+  .v { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+  .v.on { background: var(--plum-50); box-shadow: inset 3px 0 0 var(--plum-600); }
+  .v b { color: var(--ink); display: block; font-size: 13.5px; }
+  .v small { color: var(--muted); font-weight: 600; }
+  .v .pill { margin-left: auto; font-size: 10.5px; padding: 3px 8px; display: inline-block; }
+  .v > div { min-width: 0; }
+  .detail { padding: 20px 22px; background: var(--bg); }
+  .secure { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--plum-800), var(--plum-950)); color: #D9C9DE; border-radius: 14px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
+  .secure .kpi-ico { background: rgba(229,190,92,.16); color: var(--gold-400); width: 34px; height: 34px; }
+  .secure b { color: #fff; }
+  .prof { display: flex; align-items: center; gap: 16px; padding: 18px 20px; margin-bottom: 16px; }
+  .prof .avatar { width: 62px; height: 62px; font-size: 20px; }
+  .prof h2 { font-size: 26px; }
+  .prof .meta { display: flex; gap: 14px; font-size: 13px; font-weight: 600; margin-top: 4px; flex-wrap: wrap; }
+  .prof .meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .prof .meta .i { color: var(--plum-500); }
+  .prof .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+  .panel { padding: 16px 18px; margin-bottom: 16px; }
+  .panel h3 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .panel h3 .i { color: var(--plum-500); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .st { text-align: center; position: relative; padding-top: 40px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .st::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 4px; background: var(--line); }
+  .st:first-child::before { left: 50%; }
+  .st:last-child::before { right: 50%; }
+  .st .n { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid var(--line); display: grid; place-items: center; color: var(--muted); }
+  .st.done { color: var(--ink); }
+  .st.done::before { background: linear-gradient(90deg, var(--plum-600), var(--gold-500)); }
+  .st.done .n { background: var(--plum-700); border-color: var(--plum-700); color: #fff; }
+  .st.now { color: var(--plum-700); font-weight: 800; }
+  .st.now .n { border-color: var(--gold-500); color: var(--gold-ink); box-shadow: 0 0 0 6px rgba(212,164,55,.18); }
+  .st small { display: block; font-weight: 600; color: var(--muted); font-size: 11px; }
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-i { position: relative; padding: 0 0 16px; font-size: 13.5px; color: var(--ink); }
+  .tl-i:last-child { padding-bottom: 0; }
+  .tl-i::before { content: ""; position: absolute; left: -22px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--plum-500); }
+  .tl-i small { display: block; color: var(--muted); font-weight: 600; font-size: 12px; }
+  .tl-i .pill { margin-top: 6px; }
+  .note { background: var(--gold-100); border: 1px solid var(--gold-200); border-radius: 12px; padding: 11px 13px; font-size: 13px; color: var(--ink); margin-bottom: 10px; }
+  .note small { display: block; color: var(--gold-ink); margin-top: 4px; font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .kv:last-child { border-bottom: none; }
+  .kv span:first-child { color: var(--muted); font-weight: 600; }
+  .fam { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: var(--plum-50); border: 1px solid var(--plum-100); margin-bottom: 10px; }
+  .fam b { display: block; color: var(--ink); }
+  .fam small { font-size: 12px; font-weight: 600; }
+  .audit div { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; color: var(--ink); }
+  .audit div:last-child { border-bottom: none; }
+  .audit .i { color: var(--muted); }
+  .audit small { margin-left: auto; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquette 6/6</span><b>Destiny Care : le suivi des nouveaux venus</b><nav><a href="5-tableau-de-bord.html"><svg class="i i-sm"><use href="#i-back"/></svg>Précédente</a><a href="index.html"><svg class="i i-sm"><use href="#i-blocks"/></svg>Sommaire</a></nav></div>
+
+<div class="mq-intro">
+  <div>
+    <div class="eyebrow">destiny-care.lamaisondeladestinee.org · accès réservé</div>
+    <h1>Accompagner chaque personne, en confidentialité</h1>
+    <p>Destiny Care est séparé du reste : ses propres données, ses propres comptes. L’équipe suit le parcours de chaque nouveau venu, de la première visite à l’adhésion, avec sa famille d’accueil. Chaque connexion est doublement vérifiée, chaque consultation est enregistrée.</p>
+  </div>
+  <span class="mq-note"><svg class="i i-sm"><use href="#i-lock"/></svg>Personnes fictives</span>
+</div>
+
+<div class="stage">
+  <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"><svg class="i"><use href="#i-lock"/></svg>https://<b>destiny-care.lamaisondeladestinee.org</b>/admin/visiteurs</div></div>
+    <div class="admin">
+      <aside class="admin-side">
+        <div class="admin-brand"><img src="img/logo-md-320.png" alt=""><div>Destiny Care<small>Espace confidentiel</small></div></div>
+        <a href="#"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
+        <a class="on" href="#"><svg class="i"><use href="#i-users"/></svg>Visiteurs<span class="count">98</span></a>
+        <a href="#"><svg class="i"><use href="#i-checkc"/></svg>Membres</a>
+        <a href="#"><svg class="i"><use href="#i-heart"/></svg>Familles d’accueil</a>
+        <a href="#"><svg class="i"><use href="#i-file"/></svg>Rapports mensuels</a>
+        <div class="grp">Accueil</div>
+        <a href="#"><svg class="i"><use href="#i-userplus"/></svg>Saisie assistée</a>
+        <a href="#"><svg class="i"><use href="#i-qr"/></svg>QR du culte</a>
+        <div class="grp">Sécurité</div>
+        <a href="#"><svg class="i"><use href="#i-shield"/></svg>Journal d’audit</a>
+        <div class="admin-user"><span class="avatar gold">RC</span><div><b>Responsable Care</b>Double vérification active</div></div>
+      </aside>
+      <main class="admin-main">
+        <div class="care">
+          <div class="vlist">
+            <div class="vlist-h"><h3><svg class="i"><use href="#i-users"/></svg>Visiteurs</h3><div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Nom ou téléphone…</div></div>
+            <div class="chips"><span class="on">Tous</span><span>1<sup>re</sup> visite</span><span>2<sup>e</sup> visite</span><span>Potentiels</span></div>
+            <div class="v on"><span class="avatar">PE</span><div><b>Personne exemple</b><small>3 visites · Louange</small></div><span class="pill pill-gold">Potentiel</span></div>
+            <div class="v"><span class="avatar gold">BT</span><div><b>B. T.</b><small>2 visites · Puissance</small></div><span class="pill">2<sup>e</sup> visite</span></div>
+            <div class="v"><span class="avatar">KS</span><div><b>K. S.</b><small>1 visite · Louange</small></div><span class="pill pill-line">1<sup>re</sup> visite</span></div>
+            <div class="v"><span class="avatar gold">AD</span><div><b>A. D.</b><small>Membre depuis nov.</small></div><span class="pill pill-ok">Membre</span></div>
+            <div class="v"><span class="avatar">YN</span><div><b>Y. N.</b><small>1 visite · via un événement</small></div><span class="pill pill-line">1<sup>re</sup> visite</span></div>
+            <div class="v"><span class="avatar gold">MO</span><div><b>M. O.</b><small>2 visites · Louange</small></div><span class="pill">2<sup>e</sup> visite</span></div>
+          </div>
+
+          <div class="detail">
+            <div class="secure"><span class="kpi-ico"><svg class="i"><use href="#i-shield"/></svg></span><span><b>Espace confidentiel.</b> Connexion vérifiée par un code sur le téléphone. Cette consultation est inscrite au journal.</span></div>
+            <div class="card prof">
+              <span class="avatar">PE</span>
+              <div><h2>Personne exemple</h2><div class="meta"><span><svg class="i i-sm"><use href="#i-phone"/></svg>+225 07 •• •• •• 48</span><span><svg class="i i-sm"><use href="#i-pin"/></svg>Cocody, Angré</span><span><svg class="i i-sm"><use href="#i-qr"/></svg>Arrivée par le QR du culte</span></div></div>
+              <div class="right"><span class="pill pill-gold"><svg class="i i-sm"><use href="#i-star"/></svg>Membre potentiel</span><span class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-chat"/></svg>WhatsApp</span></div>
+            </div>
+
+            <div class="grid">
+              <div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-flag"/></svg>Parcours</h3>
+                  <div class="steps">
+                    <div class="st done"><span class="n"><svg class="i i-sm"><use href="#i-check"/></svg></span>Première visite<small>23 nov.</small></div>
+                    <div class="st done"><span class="n"><svg class="i i-sm"><use href="#i-check"/></svg></span>Deuxième visite<small>30 nov.</small></div>
+                    <div class="st now"><span class="n"><svg class="i i-sm"><use href="#i-star"/></svg></span>Membre potentiel<small>depuis le 7 déc.</small></div>
+                    <div class="st"><span class="n">4</span>Membre<small>à confirmer</small></div>
+                  </div>
+                </div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-history"/></svg>Visites</h3>
+                  <div class="tl">
+                    <div class="tl-i">3<sup>e</sup> visite · culte du dimanche<small>7 déc. 2026 · accueillie par la famille Louange</small></div>
+                    <div class="tl-i">2<sup>e</sup> visite<small>30 nov. 2026</small><span class="pill"><svg class="i i-sm"><use href="#i-userplus"/></svg>Saisie assistée par l’équipe Care</span></div>
+                    <div class="tl-i">1<sup>re</sup> visite<small>23 nov. 2026</small><span class="pill pill-line"><svg class="i i-sm"><use href="#i-qr"/></svg>Formulaire rempli après le scan du QR</span></div>
+                  </div>
+                </div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-note"/></svg>Notes de suivi</h3>
+                  <div class="note">Appel de bienvenue effectué. Souhaite rejoindre un groupe de louange.<small>Équipe Care · 24 nov.</small></div>
+                  <span class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-plus"/></svg>Ajouter une note</span>
+                </div>
+              </div>
+              <div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-heart"/></svg>Accueil</h3>
+                  <div class="fam"><span class="avatar gold">L</span><div><b>Famille Louange</b><small>Famille d’accueil · service de décembre</small></div></div>
+                  <div class="kv"><span>Accord de suivi</span><b>Oui, le 23 nov.</b></div>
+                  <div class="kv"><span>Prochaine étape</span><b>Entretien d’adhésion</b></div>
+                </div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-zap"/></svg>Actions</h3>
+                  <span class="btn btn-gold btn-block" style="margin-bottom:8px"><svg class="i"><use href="#i-plus"/></svg>Enregistrer une visite</span>
+                  <span class="btn btn-ghost btn-block"><svg class="i"><use href="#i-checkc"/></svg>Confirmer comme membre</span>
+                </div>
+                <div class="card panel">
+                  <h3><svg class="i"><use href="#i-eye"/></svg>Qui a consulté la fiche</h3>
+                  <div class="audit">
+                    <div><svg class="i i-sm"><use href="#i-eye"/></svg>Responsable Care<small>aujourd’hui 10:42</small></div>
+                    <div><svg class="i i-sm"><use href="#i-eye"/></svg>Famille Louange<small>8 déc. 18:05</small></div>
+                    <div><svg class="i i-sm"><use href="#i-edit"/></svg>Responsable Care<small>24 nov. 09:12</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="mq-foot">Maquette · personnes fictives. Les familles « Louange » et « Puissance » reprennent l’exemple du brief.</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Photos d'illustration : Unsplash (licence Unsplash, utilisation libre). À remplacer par les photos de l'église.
+- louange.jpg : Andile Mnothoza — https://unsplash.com/photos/K5yNGK2Jw4w
+- jeunesse.jpg : Dr Josiah Sarpong — https://unsplash.com/photos/aWZmwUjrjPs
+- generation-daniel.jpg : Iwaria Inc. — https://unsplash.com/photos/M7ALc3UuX_g
+- gospel-impact.jpg : Rod Long — https://unsplash.com/photos/DRgrzQQsJDA
+- english.jpg : Annie Spratt — https://unsplash.com/photos/0cgpyigyIkM
+- city-impact.jpg : Olawale Munna — https://unsplash.com/photos/_ObjhzjnMmc
+- destiny-impact.jpg : Pesa Onesmus — https://unsplash.com/photos/81yJtbZpv5k
+- new-wine.jpg : Elizeu Dias — https://unsplash.com/photos/2EGNqazbAMk
+Logo : fourni par l'église (docs/Logo/).
+QR code : qr-generation-daniel.svg encode https://registre.newinechurch.org/e/generation-daniel (lien réel actuel).
+Polices : Playfair Display et Plus Jakarta Sans (Google Fonts, licence OFL), copiées dans fonts/.

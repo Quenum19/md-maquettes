@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette 4 : inscription Génération Daniel</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .ev-hero { position: relative; height: 250px; margin: 0 12px; border-radius: 24px; overflow: hidden; }
+  .ev-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ev-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,7,36,.15) 10%, rgba(30,7,36,.94) 92%); }
+  .ev-hero .in { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; color: #E6D8EA; }
+  .ev-hero .eyebrow { color: var(--gold-400); font-size: 10px; }
+  .ev-hero h2 { color: #fff; font-size: 25px; margin: 4px 0 10px; }
+  .ev-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ev-meta span { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); padding: 4px 8px; border-radius: 99px; color: #fff; }
+  .form { margin: 12px 12px 0; padding: 16px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+  .form h3 { font-size: 19px; margin-bottom: 2px; }
+  .form .sub { font-size: 12.5px; margin: 0 0 14px; color: var(--muted); }
+  .tel { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+  .notice { display: flex; gap: 8px; font-size: 11.5px; color: var(--muted); margin: 6px 0 14px; line-height: 1.45; }
+  .notice .i { color: var(--plum-500); margin-top: 1px; }
+  .opt { font-weight: 600; color: var(--muted); font-size: 11px; }
+  .done { padding: 30px 22px 6px; text-align: center; }
+  .ring { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 18px; display: grid; place-items: center; background: radial-gradient(circle, var(--ok-soft) 55%, transparent 56%), conic-gradient(var(--ok) 0 100%); padding: 6px; }
+  .ring span { width: 100%; height: 100%; border-radius: 50%; background: var(--ok-soft); display: grid; place-items: center; color: var(--ok); }
+  .ring .i { width: 40px; height: 40px; stroke-width: 2.6; }
+  .done h2 { font-size: 27px; margin-bottom: 8px; }
+  .done p { margin: 0 0 18px; font-size: 14px; }
+  .recap { margin: 0 14px; padding: 6px 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+  .recap .line { display: flex; align-items: center; gap: 10px; font-size: 13.5px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .recap .line:last-child { border-bottom: none; }
+  .recap .line .i { color: var(--plum-500); }
+  .recap .line b { margin-left: auto; }
+  .next-steps { margin: 14px 14px 0; padding: 14px 16px; border-radius: 18px; background: var(--plum-800); color: #E6D8EA; font-size: 13px; display: flex; gap: 12px; align-items: flex-start; }
+  .next-steps .i { color: var(--gold-400); margin-top: 2px; }
+  .next-steps b { color: #fff; display: block; font-size: 14px; }
+  .poster { width: 350px; height: 496px; border-radius: 6px; overflow: hidden; background: var(--plum-900); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; color: #E6D8EA; position: relative; }
+  .poster-img { position: relative; height: 190px; }
+  .poster-img img { width: 100%; height: 100%; object-fit: cover; }
+  .poster-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,10,51,.1), rgba(42,10,51,1)); }
+  .poster-img .poster-logo { position: absolute; z-index: 2; top: 12px; left: 12px; width: 62px; height: 62px; object-fit: contain; }
+  .poster-in { padding: 0 22px 18px; margin-top: -40px; position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
+  .poster .eyebrow { color: var(--gold-400); font-size: 10px; }
+  .poster h2 { color: #fff; font-size: 31px; margin: 4px 0 2px; }
+  .poster .tagline { font-family: var(--display); font-style: italic; color: var(--gold-200); font-size: 15px; margin-bottom: 12px; }
+  .poster .when { display: flex; gap: 12px; font-size: 12.5px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+  .poster .when span { display: inline-flex; align-items: center; gap: 5px; }
+  .poster .when .i { color: var(--gold-400); }
+  .poster-qr { margin-top: auto; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 14px; padding: 10px 12px; color: var(--ink); }
+  .poster-qr img { width: 96px; height: 96px; }
+  .poster-qr b { display: block; font-size: 15px; font-family: var(--display); }
+  .poster-qr small { font-size: 10.5px; color: var(--muted); word-break: break-all; }
+  .arrow-mid { align-self: center; color: var(--gold-500); }
+  .list-wrap { max-width: 1280px; margin: 0 auto 30px; padding: 0 32px; }
+  .list-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px 12px; }
+  .list-head h3 { font-size: 21px; }
+  .list-head .right { margin-left: auto; display: flex; gap: 8px; }
+  .mini-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 22px 14px; }
+  .mini-kpis div { background: var(--bg); border-radius: 14px; padding: 12px 14px; }
+  .mini-kpis b { display: block; font-family: var(--display); font-size: 26px; color: var(--ink); line-height: 1.1; }
+  .mini-kpis span { font-size: 12.5px; font-weight: 600; }
+  .toolbar { display: flex; gap: 10px; padding: 0 22px 10px; }
+  .toolbar .search { margin-left: 0; width: 320px; background: #fff; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquette 4/6</span><b>Inscription au culte Génération Daniel</b><nav><a href="3-espace-edition.html"><svg class="i i-sm"><use href="#i-back"/></svg>Précédente</a><a href="index.html"><svg class="i i-sm"><use href="#i-blocks"/></svg>Sommaire</a><a href="5-tableau-de-bord.html">Suivante<svg class="i i-sm"><use href="#i-arrow"/></svg></a></nav></div>
+
+<div class="mq-intro">
+  <div>
+    <div class="eyebrow">registre.lamaisondeladestinee.org/e/generation-daniel</div>
+    <h1>Une inscription simple, puis un appel de l’équipe</h1>
+    <p>Pas de billet, pas de contrôle à l’entrée : on scanne l’affiche ou on ouvre le lien, on remplit le formulaire, on reçoit une confirmation. L’équipe recontacte ensuite chaque inscrit à partir de la liste.</p>
+  </div>
+  <span class="mq-note"><svg class="i i-sm"><use href="#i-qr"/></svg>Le QR de l’affiche est réel : il ouvre le formulaire actuel</span>
+</div>
+
+<div class="stage" style="gap:22px;flex-wrap:nowrap">
+  <div>
+    <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+      <div class="phone-status"><span>09:41</span><span class="sig"><svg class="i i-sm"><use href="#i-zap"/></svg>4G</span></div>
+      <div class="phone-url"><svg class="i"><use href="#i-lock"/></svg>registre.lamaisondeladestinee.org</div>
+      <div class="phone-body">
+        <div class="ev-hero"><img src="img/generation-daniel.jpg" alt=""><div class="in"><div class="eyebrow">Génération Daniel</div><h2>Culte des leaders et futurs décideurs</h2><div class="ev-meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dim. 20 déc.</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div></div></div>
+        <div class="form">
+          <h3>Je m’inscris</h3>
+          <p class="sub">Moins d’une minute. L’équipe vous recontactera.</p>
+          <div class="field"><label>Nom et prénoms</label><div class="input focus">Kouadio Ange<span style="margin-left:auto;width:2px;height:18px;background:var(--plum-600)"></span></div></div>
+          <div class="field"><label>Téléphone</label><div class="tel"><div class="input">+225<svg class="i i-sm" style="margin-left:auto"><use href="#i-chevd"/></svg></div><div class="input ph">07 00 00 00 00</div></div></div>
+          <div class="row2"><div class="field"><label>Commune</label><div class="input ph">Cocody</div></div><div class="field"><label>Quartier</label><div class="input ph">Angré</div></div></div>
+          <div class="field"><label>Secteur d’activité <span class="opt">· question de l’organisateur</span></label><div class="input ph">Choisir…<svg class="i i-sm" style="margin-left:auto"><use href="#i-chevd"/></svg></div></div>
+          <div class="notice"><svg class="i i-sm"><use href="#i-shield"/></svg><span>Vos informations servent uniquement à vous recontacter au sujet de Génération Daniel.</span></div>
+          <span class="btn btn-gold btn-block">Je m’inscris<svg class="i"><use href="#i-arrow"/></svg></span>
+        </div>
+        <div style="height:16px"></div>
+      </div>
+      <div class="home-bar"><span></span></div>
+    </div></div>
+    <div class="caption"><b>1.</b> Le formulaire, ouvert jusqu’au jour même</div>
+  </div>
+
+  <div class="arrow-mid"><svg class="i i-xl"><use href="#i-arrow"/></svg></div>
+
+  <div>
+    <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+      <div class="phone-status"><span>09:42</span><span class="sig"><svg class="i i-sm"><use href="#i-zap"/></svg>4G</span></div>
+      <div class="phone-url"><svg class="i"><use href="#i-lock"/></svg>registre.lamaisondeladestinee.org</div>
+      <div class="phone-body">
+        <div class="done"><div class="ring"><span><svg class="i"><use href="#i-check"/></svg></span></div><h2>Merci Ange, c’est noté !</h2><p>Votre inscription au culte Génération Daniel est enregistrée.</p></div>
+        <div class="recap">
+          <div class="line"><svg class="i"><use href="#i-star"/></svg>Culte<b>Génération Daniel</b></div>
+          <div class="line"><svg class="i"><use href="#i-calendar"/></svg>Date<b>Dim. 20 décembre 2026</b></div>
+          <div class="line"><svg class="i"><use href="#i-clock"/></svg>Heure<b>08h00 – 09h30</b></div>
+        </div>
+        <div class="next-steps"><svg class="i i-lg"><use href="#i-phone"/></svg><div><b>Et maintenant ?</b>Un membre de l’équipe Génération Daniel vous appellera prochainement.</div></div>
+        <div style="padding:14px"><span class="btn btn-ghost btn-block"><svg class="i"><use href="#i-share"/></svg>Inviter un ami sur WhatsApp</span></div>
+      </div>
+      <div class="home-bar"><span></span></div>
+    </div></div>
+    <div class="caption"><b>2.</b> La confirmation, sans billet</div>
+  </div>
+
+  <div>
+    <div class="poster">
+      <div class="poster-img"><img src="img/generation-daniel.jpg" alt=""><img class="poster-logo" src="img/logo-md-320.png" alt="Logo"></div>
+      <div class="poster-in">
+        <div class="eyebrow">La Maison de la Destinée présente</div>
+        <h2>Génération Daniel</h2>
+        <div class="tagline">Le culte des leaders et futurs décideurs</div>
+        <div class="when"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dim. 20 déc. 2026</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span></div>
+        <div class="poster-qr"><img src="img/qr-generation-daniel.svg" alt="QR code d’inscription"><div><b>Scannez pour vous inscrire</b><small>registre.newinechurch.org/e/generation-daniel</small></div></div>
+      </div>
+    </div>
+    <div class="caption"><b>3.</b> L’affiche A5, générée automatiquement</div>
+  </div>
+</div>
+
+<div class="list-wrap">
+  <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"><svg class="i"><use href="#i-lock"/></svg>https://<b>registre.lamaisondeladestinee.org</b>/admin/evenements/generation-daniel</div></div>
+    <div class="list-head"><span class="kpi-ico gold"><svg class="i"><use href="#i-users"/></svg></span><h3>Inscrits · Génération Daniel</h3><span class="pill pill-gold">Données d’exemple</span><div class="right"><span class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-download"/></svg>Exporter (Excel)</span><span class="btn btn-plum btn-sm"><svg class="i i-sm"><use href="#i-qr"/></svg>Affiche + QR code</span></div></div>
+    <div class="mini-kpis"><div><b>64</b><span>inscrits</span></div><div><b>7</b><span>aujourd’hui</span></div><div><b>41</b><span>à appeler</span></div><div><b>23</b><span>déjà appelés</span></div></div>
+    <div class="toolbar"><div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Rechercher un nom, un numéro…</div><span class="select"><svg class="i i-sm"><use href="#i-filter"/></svg>Tous les suivis</span></div>
+    <div style="padding:0 22px 18px">
+      <table class="tbl">
+        <tr><th>Personne</th><th>Téléphone</th><th>Commune</th><th>Secteur</th><th>Inscrit le</th><th>Suivi <span class="pill pill-gold" style="font-size:10px;padding:2px 7px">proposition</span></th></tr>
+        <tr><td><span class="who"><span class="avatar">KA</span>K. A.</span></td><td>+225 07 •• •• •• 14</td><td>Cocody</td><td>Finance</td><td>08/12 · 19:02</td><td><span class="pill pill-ok"><svg class="i i-sm"><use href="#i-check"/></svg>Appelé</span></td></tr>
+        <tr><td><span class="who"><span class="avatar gold">MD</span>M. D.</span></td><td>+225 05 •• •• •• 61</td><td>Yopougon</td><td>Santé</td><td>09/12 · 07:45</td><td><span class="pill pill-warn"><svg class="i i-sm"><use href="#i-phone"/></svg>À appeler</span></td></tr>
+        <tr><td><span class="who"><span class="avatar">SB</span>S. B.</span></td><td>+225 01 •• •• •• 03</td><td>Marcory</td><td>Entrepreneuriat</td><td>09/12 · 21:10</td><td><span class="pill pill-warn"><svg class="i i-sm"><use href="#i-phone"/></svg>À appeler</span></td></tr>
+        <tr><td><span class="who"><span class="avatar gold">AY</span>A. Y.</span></td><td>+225 07 •• •• •• 88</td><td>Plateau</td><td>Éducation</td><td>10/12 · 08:31</td><td><span class="pill pill-warn"><svg class="i i-sm"><use href="#i-phone"/></svg>À appeler</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="caption"><b>4.</b> La liste des inscrits, exportable, pour les appels de l’équipe</div>
+</div>
+<div class="mq-foot">Maquette · personnes et chiffres fictifs, photo d’illustration.</div>
+</body>
+</html>

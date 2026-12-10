@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquettes : plateformes numériques de La Maison de la Destinée</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .top { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 80% -10%, rgba(212,164,55,.22), transparent 60%), linear-gradient(135deg, var(--plum-800) 0%, var(--plum-950) 70%); color: #DCCBE1; }
+  .top::before { content: ""; position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 38 40 22l20 16v22H20z' fill='none' stroke='%23E5BE5C' stroke-width='2'/%3E%3C/svg%3E"); }
+  .top-in { position: relative; max-width: 1280px; margin: 0 auto; padding: 54px 32px 64px; display: grid; grid-template-columns: auto 1fr; gap: 44px; align-items: center; }
+  .top-in > img { width: 230px; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.45)); }
+  .top .eyebrow { color: var(--gold-400); }
+  .top h1 { color: #fff; font-size: 56px; margin: 10px 0 14px; }
+  .top h1 em { color: var(--gold-400); }
+  .top p { font-size: 18px; margin: 0 0 24px; max-width: 680px; }
+  .top .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .top .facts { display: flex; gap: 26px; margin-top: 28px; font-size: 13.5px; }
+  .top .facts div { display: flex; align-items: center; gap: 8px; }
+  .top .facts .i { color: var(--gold-400); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .sec-h { display: flex; align-items: end; justify-content: space-between; margin: 46px 0 18px; }
+  .sec-h h2 { font-size: 34px; }
+  .sec-h p { margin: 6px 0 0; font-size: 15.5px; }
+  .map { padding: 28px; }
+  .hub { margin: 0 auto; width: 520px; display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 20px; background: linear-gradient(135deg, var(--plum-700), var(--plum-900)); color: #E6D8EA; box-shadow: var(--shadow); }
+  .hub img { width: 70px; height: 70px; object-fit: contain; }
+  .hub b { color: #fff; font-family: var(--display); font-size: 22px; display: block; }
+  .hub small { font-size: 13px; }
+  .links { display: block; width: 100%; height: 64px; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .col h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+  .col h3 .kpi-ico { width: 38px; height: 38px; }
+  .node { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); margin-bottom: 9px; }
+  .node img { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex: none; }
+  .node .ph { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; flex: none; background: var(--plum-100); color: var(--plum-700); }
+  .node b { display: block; color: var(--ink); font-size: 14.5px; }
+  .node > div { min-width: 0; }
+  .node small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .node .pill { margin-left: auto; font-size: 10.5px; padding: 3px 8px; }
+  .node.private { background: var(--plum-50); border-color: var(--plum-200); }
+  .node.later { border-style: dashed; opacity: .85; }
+  .mqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .mq { text-decoration: none; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .mq:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .mq-img { height: 210px; overflow: hidden; background: var(--plum-100); border-bottom: 1px solid var(--line); }
+  .mq-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .mq-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .mq-body .n { font-family: var(--display); font-size: 15px; color: var(--gold-ink); font-weight: 700; }
+  .mq-body h3 { font-size: 22px; }
+  .mq-body p { margin: 0; font-size: 14px; }
+  .mq-body .go { margin-top: 4px; font-weight: 800; font-size: 13.5px; color: var(--plum-600); display: inline-flex; align-items: center; gap: 6px; }
+  .credits { margin: 40px 0 30px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquettes</span><b>Plateformes numériques de La Maison de la Destinée</b><span>Présentation à la direction · 10 décembre 2026</span><nav><a href="1-portail.html">Commencer<svg class="i i-sm"><use href="#i-arrow"/></svg></a></nav></div>
+
+<div class="top">
+  <div class="top-in">
+    <img src="img/logo-md.png" alt="Logo La Maison de la Destinée">
+    <div>
+      <div class="eyebrow">Plateformes numériques · maquettes</div>
+      <h1>Un seul domaine, <em>plusieurs maisons</em></h1>
+      <p>Voici à quoi ressembleront les plateformes de l’église : pour les visiteurs sur leur téléphone, pour les responsables qui mettent leur page à jour, et pour la direction qui suit les inscriptions.</p>
+      <div class="ctas"><a class="btn btn-gold" href="1-portail.html">Parcourir les maquettes<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="#carte"><svg class="i"><use href="#i-globe"/></svg>La carte des plateformes</a></div>
+      <div class="facts"><div><svg class="i"><use href="#i-globe"/></svg>lamaisondeladestinee.org</div><div><svg class="i"><use href="#i-mobile"/></svg>Pensé pour le téléphone</div><div><svg class="i"><use href="#i-shield"/></svg>Données protégées</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-h" id="carte"><div><h2>La carte des plateformes</h2><p>Chaque maison a son adresse, toutes sous le même nom.</p></div></div>
+  <div class="card map">
+    <div class="hub"><img src="img/logo-md-320.png" alt=""><div><b>lamaisondeladestinee.org</b><small>Site principal · rubrique « Nos plateformes »</small></div></div>
+    <svg class="links" viewBox="0 0 1180 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M590 0 C590 34 190 26 190 64" fill="none" stroke="#E4CCEA" stroke-width="3"/>
+      <path d="M590 0 L590 64" fill="none" stroke="#E4CCEA" stroke-width="3"/>
+      <path d="M590 0 C590 34 990 26 990 64" fill="none" stroke="#E4CCEA" stroke-width="3"/>
+    </svg>
+    <div class="cols">
+      <div class="col">
+        <h3><span class="kpi-ico"><svg class="i"><use href="#i-church"/></svg></span>Les cultes</h3>
+        <div class="node"><img src="img/jeunesse.jpg" alt=""><div><b>Jeunesse</b><small>jeunesse.lamaisondeladestinee.org</small></div><span class="pill">Page</span></div>
+        <div class="node"><img src="img/english.jpg" alt=""><div><b>English Service</b><small>english.lamaisondeladestinee.org</small></div><span class="pill">Page · EN</span></div>
+        <div class="node"><img src="img/generation-daniel.jpg" alt=""><div><b>Génération Daniel</b><small>inscriptions dans le registre</small></div><span class="pill pill-gold">20 déc.</span></div>
+        <div class="node"><img src="img/new-wine.jpg" alt=""><div><b>New Wine</b><small>newinechurch.org · autonome</small></div><span class="pill pill-dark">Site</span></div>
+      </div>
+      <div class="col">
+        <h3><span class="kpi-ico gold"><svg class="i"><use href="#i-star"/></svg></span>Les programmes Impact</h3>
+        <div class="node"><img src="img/destiny-impact.jpg" alt="" style="object-position:50% 20%"><div><b>Destiny Impact</b><small>destiny-impact.lamaisondeladestinee.org</small></div><span class="pill pill-dark">Site</span></div>
+        <div class="node"><img src="img/city-impact.jpg" alt="" style="object-position:50% 20%"><div><b>City Impact</b><small>city-impact.lamaisondeladestinee.org</small></div><span class="pill">Candidature</span></div>
+        <div class="node"><img src="img/gospel-impact.jpg" alt=""><div><b>Gospel Impact</b><small>gospel-impact.lamaisondeladestinee.org</small></div><span class="pill">Page</span></div>
+      </div>
+      <div class="col">
+        <h3><span class="kpi-ico ok"><svg class="i"><use href="#i-sliders"/></svg></span>Les outils communs</h3>
+        <div class="node"><span class="ph"><svg class="i i-lg"><use href="#i-calendar"/></svg></span><div><b>Registre</b><small>registre.lamaisondeladestinee.org</small></div><span class="pill pill-ok">Public</span></div>
+        <div class="node private"><span class="ph"><svg class="i i-lg"><use href="#i-lock"/></svg></span><div><b>Destiny Care</b><small>destiny-care.lamaisondeladestinee.org</small></div><span class="pill pill-dark">Interne</span></div>
+        <div class="node later"><span class="ph"><svg class="i i-lg"><use href="#i-book"/></svg></span><div><b>Formation en ligne</b><small>Gospel Impact · Mobile Money</small></div><span class="pill pill-line">Plus tard</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-h"><div><h2>Les six écrans</h2><p>Cliquez sur un écran pour l’ouvrir ; on passe ensuite de l’un à l’autre avec « Suivante ».</p></div></div>
+  <div class="mqs">
+    <a class="card mq" href="1-portail.html"><div class="mq-img"><img src="img/apercu-1.jpg" alt="Aperçu de la maquette 1"></div><div class="mq-body"><span class="n">01</span><h3>« Nos plateformes »</h3><p>La rubrique du site principal qui mène à chaque maison et au prochain rendez-vous.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="card mq" href="2-pages-maisons.html"><div class="mq-img"><img src="img/apercu-2.jpg" alt="Aperçu de la maquette 2"></div><div class="mq-body"><span class="n">02</span><h3>Les pages des maisons</h3><p>Une page claire sur téléphone, en français ou en anglais selon la maison.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="card mq" href="3-espace-edition.html"><div class="mq-img"><img src="img/apercu-3.jpg" alt="Aperçu de la maquette 3"></div><div class="mq-body"><span class="n">03</span><h3>L’espace d’édition</h3><p>Le responsable met sa page à jour lui-même, bloc par bloc, avec un aperçu en direct.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="card mq" href="4-inscription-generation-daniel.html"><div class="mq-img"><img src="img/apercu-4.jpg" alt="Aperçu de la maquette 4"></div><div class="mq-body"><span class="n">04</span><h3>Inscription Génération Daniel</h3><p>Formulaire, confirmation, affiche avec QR code et liste des inscrits à rappeler.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="card mq" href="5-tableau-de-bord.html"><div class="mq-img"><img src="img/apercu-5.jpg" alt="Aperçu de la maquette 5"></div><div class="mq-body"><span class="n">05</span><h3>Le tableau de bord</h3><p>Les inscriptions par culte et par semaine ; chacun voit ce qui le concerne.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="card mq" href="6-destiny-care.html"><div class="mq-img"><img src="img/apercu-6.jpg" alt="Aperçu de la maquette 6"></div><div class="mq-body"><span class="n">06</span><h3>Destiny Care</h3><p>Le suivi confidentiel des nouveaux venus, de la première visite à l’adhésion.</p><span class="go">Ouvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+  </div>
+  <div class="credits">Maquettes de présentation : textes et chiffres d’exemple. Photos : Unsplash (licence libre), à remplacer par les photos de l’église.</div>
+</div>
+</body>
+</html>

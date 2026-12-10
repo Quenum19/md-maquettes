@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette 3 : espace d’édition</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .house { margin: 0 4px 16px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; gap: 10px; }
+  .house img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+  .house b { color: #fff; font-size: 13.5px; display: block; }
+  .house small { font-size: 11.5px; color: #B9A3C0; }
+  .house .i { margin-left: auto; color: #B9A3C0; }
+  .ed { display: grid; grid-template-columns: 1fr 318px; gap: 22px; align-items: start; }
+  .tabs { display: flex; align-items: center; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; }
+  .tab { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .tab.on { background: var(--plum-700); color: #fff; }
+  .tabs .lang { margin-left: auto; display: flex; gap: 4px; }
+  .tabs .lang span { padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid var(--line); color: var(--muted); }
+  .tabs .lang span.on { background: var(--gold-100); border-color: var(--gold-200); color: var(--gold-ink); }
+  .blk { padding: 14px 16px; margin-bottom: 12px; }
+  .blk.active { border-color: var(--plum-200); box-shadow: 0 0 0 4px rgba(138,46,155,.08), var(--shadow-sm); }
+  .blk-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .blk-h .grip { color: #C5B6CA; }
+  .blk-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--plum-100); color: var(--plum-700); }
+  .blk-h h3 { font-family: var(--sans); font-size: 15px; font-weight: 800; }
+  .blk-h .right { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .blk .field { margin-bottom: 10px; }
+  .blk .input { padding: 9px 11px; font-size: 13.5px; border-radius: 10px; }
+  .cover { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1.5px dashed var(--line); border-radius: 12px; }
+  .cover img { width: 110px; height: 66px; object-fit: cover; border-radius: 9px; }
+  .cover p { margin: 0; font-size: 12.5px; }
+  .cover b { color: var(--ink); }
+  .toggle { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 10px; }
+  .hr-row { display: grid; grid-template-columns: 1.4fr 1fr .8fr 28px; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .hr-row.new .input { border-color: var(--gold-400); background: #FFFCF3; }
+  .rm { color: #C5B6CA; display: grid; place-items: center; }
+  .add-line { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--plum-600); }
+  .auto { display: flex; gap: 10px; align-items: center; font-size: 13px; background: var(--plum-50); border: 1px solid var(--plum-100); border-radius: 12px; padding: 11px 12px; color: var(--plum-800); }
+  .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .gal img, .gal .up { width: 100%; height: 70px; border-radius: 10px; object-fit: cover; }
+  .gal .up { border: 1.5px dashed var(--plum-200); display: grid; place-items: center; color: var(--plum-500); font-size: 12px; font-weight: 700; background: var(--plum-50); }
+  .palette { padding: 14px 16px; }
+  .palette h4 { margin: 0 0 10px; font-size: 13px; color: var(--ink); }
+  .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pal span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 12px; font-size: 11.5px; font-weight: 700; color: var(--ink); background: var(--card); }
+  .pal span .i { color: var(--plum-600); }
+  .prev-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .prev-h span { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(30,138,90,.18); }
+  .phone.sm { width: 300px; height: 610px; border-radius: 46px; padding: 10px; margin: 0 auto; }
+  .phone.sm .phone-screen { border-radius: 37px; }
+  .ph-hero { position: relative; margin: 0 10px; height: 230px; border-radius: 22px; overflow: hidden; }
+  .ph-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,7,36,.05) 25%, rgba(30,7,36,.92) 90%); }
+  .ph-hero .in { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; }
+  .ph-hero h2 { color: #fff; font-size: 23px; margin: 2px 0 10px; }
+  .ph-hero .eyebrow { color: var(--gold-400); font-size: 9.5px; }
+  .ph-card { margin: 10px 10px 0; padding: 12px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+  .ph-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .ph-line { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .ph-line:last-child { border-bottom: none; }
+  .ph-line.new { background: var(--gold-100); border-radius: 8px; padding: 6px 8px; margin: 2px -4px; border: none; }
+  .ph-line b { font-size: 11.5px; }
+  .info { margin-top: 14px; padding: 14px; font-size: 12.5px; }
+  .info div { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .info .i { color: var(--plum-500); }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquette 3/6</span><b>L’espace d’édition d’un responsable</b><nav><a href="2-pages-maisons.html"><svg class="i i-sm"><use href="#i-back"/></svg>Précédente</a><a href="index.html"><svg class="i i-sm"><use href="#i-blocks"/></svg>Sommaire</a><a href="4-inscription-generation-daniel.html">Suivante<svg class="i i-sm"><use href="#i-arrow"/></svg></a></nav></div>
+
+<div class="mq-intro">
+  <div>
+    <div class="eyebrow">Accès personnel du responsable de la Jeunesse</div>
+    <h1>Le responsable met sa page à jour lui-même</h1>
+    <p>La page se construit avec des blocs simples : bandeau, horaires, lieu, photos, contacts. Le responsable remplit des champs, voit le résultat en direct sur un téléphone, puis publie. Il ne voit que la page de sa maison.</p>
+  </div>
+  <span class="mq-note"><svg class="i i-sm"><use href="#i-sparkle"/></svg>Ici : un horaire ajouté apparaît aussitôt dans l’aperçu</span>
+</div>
+
+<div class="stage">
+  <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"><svg class="i"><use href="#i-lock"/></svg>https://<b>jeunesse.lamaisondeladestinee.org</b>/admin/ma-page</div></div>
+    <div class="admin">
+      <aside class="admin-side">
+        <div class="admin-brand"><img src="img/logo-md-320.png" alt=""><div>Pages des maisons<small>La Maison de la Destinée</small></div></div>
+        <div class="house"><img src="img/jeunesse.jpg" alt=""><div><b>Jeunesse</b><small>Ma maison</small></div></div>
+        <a class="on" href="#"><svg class="i"><use href="#i-edit"/></svg>Ma page</a>
+        <a href="#"><svg class="i"><use href="#i-calendar"/></svg>Mes événements<span class="count">2</span></a>
+        <a href="#"><svg class="i"><use href="#i-image"/></svg>Photos et documents</a>
+        <a href="#"><svg class="i"><use href="#i-history"/></svg>Historique</a>
+        <div class="grp">Compte</div>
+        <a href="#"><svg class="i"><use href="#i-shield"/></svg>Sécurité</a>
+        <a href="#"><svg class="i"><use href="#i-logout"/></svg>Se déconnecter</a>
+        <div class="admin-user"><span class="avatar gold">RJ</span><div><b>Responsable Jeunesse</b>Éditeur</div></div>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-top">
+          <div class="crumbs">Jeunesse <svg class="i i-sm"><use href="#i-chev"/></svg> <b>Page d’accueil</b></div>
+          <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Rechercher…</div>
+          <span class="icon-btn"><svg class="i"><use href="#i-bell"/></svg><span class="badge">1</span></span>
+        </div>
+        <div class="admin-content">
+          <div class="admin-head">
+            <h2>Page d’accueil</h2>
+            <span class="pill pill-gold"><svg class="i i-sm"><use href="#i-edit"/></svg>Modifications non publiées</span>
+            <div class="right"><span class="pill pill-ok"><svg class="i i-sm"><use href="#i-check"/></svg>Enregistré automatiquement</span><a class="btn btn-ghost btn-sm" href="2-pages-maisons.html"><svg class="i i-sm"><use href="#i-eye"/></svg>Aperçu</a><a class="btn btn-gold btn-sm" href="#"><svg class="i i-sm"><use href="#i-globe"/></svg>Publier</a></div>
+          </div>
+          <div class="ed">
+            <div>
+              <div class="tabs"><span class="tab on"><svg class="i i-sm"><use href="#i-blocks"/></svg>Contenu</span><span class="tab"><svg class="i i-sm"><use href="#i-sliders"/></svg>Couleurs</span><span class="tab"><svg class="i i-sm"><use href="#i-share"/></svg>Partage</span><div class="lang"><span class="on">FR</span><span>EN</span></div></div>
+
+              <div class="card blk">
+                <div class="blk-h"><svg class="i grip"><use href="#i-grip"/></svg><span class="blk-ico"><svg class="i i-sm"><use href="#i-image"/></svg></span><h3>Bandeau</h3><div class="right"><svg class="i i-sm"><use href="#i-chevd"/></svg></div></div>
+                <div class="row2"><div class="field"><label>Titre</label><div class="input">Grandir ensemble dans la foi</div></div><div class="field"><label>Sous-titre</label><div class="input">Chaque semaine, un culte pensé pour la jeunesse.</div></div></div>
+                <div class="cover"><img src="img/jeunesse.jpg" alt=""><p><b>Photo de couverture</b><br>Recadrée et allégée automatiquement pour les téléphones.</p><span class="btn btn-ghost btn-sm" style="margin-left:auto">Changer</span></div>
+                <div class="toggle"><span class="switch"></span>Bouton « S’inscrire au prochain culte »</div>
+              </div>
+
+              <div class="card blk active">
+                <div class="blk-h"><svg class="i grip"><use href="#i-grip"/></svg><span class="blk-ico"><svg class="i i-sm"><use href="#i-clock"/></svg></span><h3>Horaires</h3><div class="right">3 lignes</div></div>
+                <div class="hr-row"><div class="input">Culte</div><div class="input">Samedi</div><div class="input">15h00</div><span class="rm"><svg class="i i-sm"><use href="#i-more"/></svg></span></div>
+                <div class="hr-row"><div class="input">Répétition louange</div><div class="input">Vendredi</div><div class="input">18h00</div><span class="rm"><svg class="i i-sm"><use href="#i-more"/></svg></span></div>
+                <div class="hr-row new"><div class="input focus">Prière</div><div class="input">Mercredi</div><div class="input">19h00</div><span class="rm"><svg class="i i-sm"><use href="#i-more"/></svg></span></div>
+                <span class="add-line"><svg class="i i-sm"><use href="#i-plus"/></svg>Ajouter un horaire</span>
+              </div>
+
+              <div class="card blk">
+                <div class="blk-h"><svg class="i grip"><use href="#i-grip"/></svg><span class="blk-ico"><svg class="i i-sm"><use href="#i-calendar"/></svg></span><h3>Prochains événements</h3><div class="right"><span class="switch"></span></div></div>
+                <div class="auto"><svg class="i"><use href="#i-link"/></svg>Automatique : les événements de la Jeunesse publiés dans le registre s’affichent ici, avec leur bouton « S’inscrire ».</div>
+              </div>
+
+              <div class="card blk">
+                <div class="blk-h"><svg class="i grip"><use href="#i-grip"/></svg><span class="blk-ico"><svg class="i i-sm"><use href="#i-image"/></svg></span><h3>Galerie</h3><div class="right">3 photos</div></div>
+                <div class="gal"><img src="img/jeunesse.jpg" alt=""><img src="img/louange.jpg" alt=""><img src="img/english.jpg" alt=""><span class="up"><svg class="i"><use href="#i-plus"/></svg></span></div>
+              </div>
+
+              <div class="card palette"><h4>Ajouter un bloc</h4>
+                <div class="pal"><span><svg class="i"><use href="#i-pin"/></svg>Lieu</span><span><svg class="i"><use href="#i-chat"/></svg>Contact</span><span><svg class="i"><use href="#i-play"/></svg>Vidéo</span><span><svg class="i"><use href="#i-note"/></svg>Texte</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="prev-h">Aperçu en direct <span><i class="live"></i>synchronisé</span></div>
+              <div class="phone sm"><div class="phone-screen"><div class="phone-notch" style="width:88px;height:24px"></div>
+                <div class="phone-status" style="height:40px;padding:4px 24px 0;font-size:12px"><span>09:41</span><span>4G</span></div>
+                <div class="phone-body">
+                  <div class="ph-hero"><img src="img/jeunesse.jpg" alt=""><div class="in"><div class="eyebrow">Culte de la jeunesse</div><h2>Grandir ensemble dans la foi</h2><span class="btn btn-gold btn-sm btn-block">S’inscrire au prochain culte</span></div></div>
+                  <div class="ph-card"><h3>Horaires</h3>
+                    <div class="ph-line"><span>Culte</span><b>Samedi · 15h00</b></div>
+                    <div class="ph-line"><span>Répétition louange</span><b>Vendredi · 18h00</b></div>
+                    <div class="ph-line new"><span>Prière</span><b>Mercredi · 19h00</b></div>
+                  </div>
+                  <div class="ph-card"><h3>Prochains événements</h3><div class="ph-line"><span>13 déc. · Culte de la jeunesse</span><b style="color:var(--plum-600)">S’inscrire</b></div></div>
+                </div>
+              </div></div>
+              <div class="card info">
+                <div><svg class="i i-sm"><use href="#i-history"/></svg>Dernière publication : hier, 18:20</div>
+                <div><svg class="i i-sm"><use href="#i-eye"/></svg>Version précédente restaurable en un clic</div>
+                <div><svg class="i i-sm"><use href="#i-shield"/></svg>Vous ne voyez que la page de la Jeunesse</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="mq-foot">Maquette · contenus et photos d’exemple.</div>
+</body>
+</html>

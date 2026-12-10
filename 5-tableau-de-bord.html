@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette 5 : tableau de bord</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .row-a { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .row-b { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+  .panel { padding: 18px 20px; }
+  .panel-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .panel-h h3 { font-size: 19px; }
+  .panel-h .right { margin-left: auto; display: flex; gap: 6px; }
+  .seg { display: flex; padding: 3px; background: var(--bg); border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .seg span { padding: 4px 10px; border-radius: 7px; }
+  .seg span.on { background: #fff; color: var(--plum-700); box-shadow: var(--shadow-sm); }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: 210px; display: block; }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; padding: 6px 2px 0; }
+  .donut-wrap { display: flex; align-items: center; gap: 18px; }
+  .donut { position: relative; width: 170px; height: 170px; flex: none; }
+  .donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+  .donut .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut .c b { font-family: var(--display); font-size: 34px; color: var(--ink); line-height: 1; }
+  .donut .c span { font-size: 12px; font-weight: 600; }
+  .legend { display: flex; flex-direction: column; gap: 9px; font-size: 13px; flex: 1; }
+  .legend div { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+  .legend b { margin-left: auto; }
+  .ev-name { font-weight: 700; }
+  .ev-name small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+  .cul { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .feed { display: flex; flex-direction: column; }
+  .feed div { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+  .feed div:last-child { border-bottom: none; }
+  .feed small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  .feed .ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--plum-100); color: var(--plum-700); }
+  .feed .ico.gold { background: var(--gold-100); color: var(--gold-ink); }
+  .feed .ico.ok { background: var(--ok-soft); color: var(--ok); }
+  .roles { margin-top: 16px; background: linear-gradient(135deg, var(--plum-800), var(--plum-950)); color: #CDB9D3; border: none; }
+  .roles h3 { color: #fff; }
+  .roles .r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+  .roles .r:last-child { border-bottom: none; }
+  .roles .r b { color: #fff; margin-left: auto; font-size: 12.5px; }
+  .roles .avatar { width: 30px; height: 30px; font-size: 11px; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquette 5/6</span><b>Le tableau de bord du registre</b><nav><a href="4-inscription-generation-daniel.html"><svg class="i i-sm"><use href="#i-back"/></svg>Précédente</a><a href="index.html"><svg class="i i-sm"><use href="#i-blocks"/></svg>Sommaire</a><a href="6-destiny-care.html">Suivante<svg class="i i-sm"><use href="#i-arrow"/></svg></a></nav></div>
+
+<div class="mq-intro">
+  <div>
+    <div class="eyebrow">registre.lamaisondeladestinee.org/admin</div>
+    <h1>La direction voit tout, chaque responsable voit son culte</h1>
+    <p>Toutes les inscriptions de toutes les maisons, au même endroit, rangées par culte. La direction a la vue d’ensemble ; un responsable ne voit que les chiffres et les inscrits de son culte.</p>
+  </div>
+  <span class="mq-note"><svg class="i i-sm"><use href="#i-sparkle"/></svg>Chiffres d’exemple</span>
+</div>
+
+<div class="stage">
+  <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"><svg class="i"><use href="#i-lock"/></svg>https://<b>registre.lamaisondeladestinee.org</b>/admin</div></div>
+    <div class="admin">
+      <aside class="admin-side">
+        <div class="admin-brand"><img src="img/logo-md-320.png" alt=""><div>Registre<small>Inscriptions et événements</small></div></div>
+        <a class="on" href="#"><svg class="i"><use href="#i-chart"/></svg>Tableau de bord</a>
+        <a href="#"><svg class="i"><use href="#i-calendar"/></svg>Événements<span class="count">6</span></a>
+        <a href="#"><svg class="i"><use href="#i-list"/></svg>Inscriptions</a>
+        <a href="#"><svg class="i"><use href="#i-church"/></svg>Cultes et maisons</a>
+        <a href="#"><svg class="i"><use href="#i-qr"/></svg>Affiches et QR codes</a>
+        <a href="#"><svg class="i"><use href="#i-download"/></svg>Exports</a>
+        <div class="grp">Administration</div>
+        <a href="#"><svg class="i"><use href="#i-users"/></svg>Utilisateurs et rôles</a>
+        <a href="#"><svg class="i"><use href="#i-shield"/></svg>Journal d’audit</a>
+        <div class="admin-user"><span class="avatar gold">DI</span><div><b>Direction</b>Accès complet</div></div>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-top">
+          <div class="crumbs">Registre <svg class="i i-sm"><use href="#i-chev"/></svg> <b>Tableau de bord</b></div>
+          <div class="search"><svg class="i i-sm"><use href="#i-search"/></svg>Rechercher une personne, un événement…</div>
+          <span class="icon-btn"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></span>
+        </div>
+        <div class="admin-content">
+          <div class="admin-head">
+            <h2>Bonjour, voici décembre</h2>
+            <div class="right"><span class="select"><svg class="i i-sm"><use href="#i-church"/></svg>Tous les cultes<svg class="i i-sm"><use href="#i-chevd"/></svg></span><span class="select"><svg class="i i-sm"><use href="#i-calendar"/></svg>Décembre 2026<svg class="i i-sm"><use href="#i-chevd"/></svg></span><span class="btn btn-plum btn-sm"><svg class="i i-sm"><use href="#i-plus"/></svg>Nouvel événement</span></div>
+          </div>
+
+          <div class="kpis">
+            <div class="card kpi"><div class="kpi-top"><span class="kpi-ico"><svg class="i"><use href="#i-users"/></svg></span><span class="trend"><svg class="i i-sm"><use href="#i-trend"/></svg>+18 %</span></div><div class="v">214</div><div class="l">inscriptions ce mois</div></div>
+            <div class="card kpi"><div class="kpi-top"><span class="kpi-ico gold"><svg class="i"><use href="#i-calendar"/></svg></span></div><div class="v">6</div><div class="l">événements à venir</div></div>
+            <div class="card kpi"><div class="kpi-top"><span class="kpi-ico"><svg class="i"><use href="#i-church"/></svg></span></div><div class="v">5</div><div class="l">cultes et programmes actifs</div></div>
+            <div class="card kpi"><div class="kpi-top"><span class="kpi-ico ok"><svg class="i"><use href="#i-heart"/></svg></span></div><div class="v">12</div><div class="l">confiés à Destiny Care, avec leur accord</div></div>
+          </div>
+
+          <div class="row-a">
+            <div class="card panel">
+              <div class="panel-h"><h3>Inscriptions par semaine</h3><div class="right"><div class="seg"><span>Mois</span><span class="on">8 semaines</span><span>Année</span></div></div></div>
+              <div class="chart">
+                <svg viewBox="0 0 560 190" preserveAspectRatio="none" aria-label="Courbe des inscriptions">
+                  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A2E9B" stop-opacity=".28"/><stop offset="1" stop-color="#8A2E9B" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#ECE4EE" stroke-width="1"><line x1="0" y1="40" x2="560" y2="40"/><line x1="0" y1="90" x2="560" y2="90"/><line x1="0" y1="140" x2="560" y2="140"/></g>
+                  <path d="M0 133 C40 124 50 114 80 115 S130 124 160 122 S210 100 240 99 S290 108 320 106 S370 80 400 76 S450 62 480 60 S530 34 560 29 L560 190 L0 190 Z" fill="url(#g)"/>
+                  <path d="M0 133 C40 124 50 114 80 115 S130 124 160 122 S210 100 240 99 S290 108 320 106 S370 80 400 76 S450 62 480 60 S530 34 560 29" fill="none" stroke="#6E1F7E" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="560" cy="29" r="6" fill="#D4A437" stroke="#fff" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="axis"><span>S. 43</span><span>S. 44</span><span>S. 45</span><span>S. 46</span><span>S. 47</span><span>S. 48</span><span>S. 49</span><span>S. 50</span></div>
+            </div>
+            <div class="card panel">
+              <div class="panel-h"><h3>Par culte</h3></div>
+              <div class="donut-wrap">
+                <div class="donut">
+                  <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="60" fill="none" stroke="#F3E8F5" stroke-width="22"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="#561565" stroke-width="22" stroke-dasharray="143.3 377" stroke-dashoffset="0"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="#D4A437" stroke-width="22" stroke-dasharray="113.1 377" stroke-dashoffset="-143.3"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="#8A2E9B" stroke-width="22" stroke-dasharray="67.9 377" stroke-dashoffset="-256.4"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="#E5BE5C" stroke-width="22" stroke-dasharray="30.2 377" stroke-dashoffset="-324.3" opacity=".6"/>
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="#C59BD0" stroke-width="22" stroke-dasharray="22.6 377" stroke-dashoffset="-354.5"/>
+                  </svg>
+                  <div class="c"><b>214</b><span>inscriptions</span></div>
+                </div>
+                <div class="legend">
+                  <div><span class="dot" style="background:#561565"></span>Culte principal<b>82</b></div>
+                  <div><span class="dot" style="background:#D4A437"></span>Génération Daniel<b>64</b></div>
+                  <div><span class="dot" style="background:#8A2E9B"></span>Jeunesse<b>38</b></div>
+                  <div><span class="dot" style="background:#E5BE5C;opacity:.6"></span>Anglophones<b>18</b></div>
+                  <div><span class="dot" style="background:#C59BD0"></span>Gospel Impact<b>12</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-b">
+            <div class="card panel">
+              <div class="panel-h"><h3>Prochains événements</h3><div class="right"><span class="btn btn-ghost btn-sm"><svg class="i i-sm"><use href="#i-download"/></svg>Exporter</span></div></div>
+              <table class="tbl">
+                <tr><th>Événement</th><th>Culte</th><th>Inscrits</th><th></th></tr>
+                <tr><td><div class="ev-name">Culte de la jeunesse<small>Sam. 13 déc. · 15h00</small></div></td><td><span class="cul"><span class="dot" style="background:#8A2E9B"></span>Jeunesse</span></td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress"><span style="width:63%"></span></div>38</div></td><td><span class="pill pill-ok">Ouvert</span></td></tr>
+                <tr><td><div class="ev-name">Christmas carols<small>Dim. 14 déc. · 11h00</small></div></td><td><span class="cul"><span class="dot" style="background:#E5BE5C"></span>Anglophones</span></td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress"><span style="width:30%"></span></div>18</div></td><td><span class="pill pill-ok">Ouvert</span></td></tr>
+                <tr><td><div class="ev-name">Culte Génération Daniel<small>Dim. 20 déc. · 08h00</small></div></td><td><span class="cul"><span class="dot" style="background:#D4A437"></span>Génération Daniel</span></td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress"><span style="width:80%"></span></div>64</div></td><td><span class="pill pill-ok">Ouvert</span></td></tr>
+                <tr><td><div class="ev-name">Culte de Noël<small>Ven. 25 déc. · 10h00</small></div></td><td><span class="cul"><span class="dot" style="background:#561565"></span>Culte principal</span></td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress"><span style="width:100%"></span></div>82</div></td><td><span class="pill pill-ok">Ouvert</span></td></tr>
+                <tr><td><div class="ev-name">Gospel Impact 1 · ouverture<small>Sam. 9 janv. · 09h00</small></div></td><td><span class="cul"><span class="dot" style="background:#C59BD0"></span>Gospel Impact</span></td><td><div style="display:flex;align-items:center;gap:10px"><div class="progress"><span style="width:15%"></span></div>12</div></td><td><span class="pill">Bientôt</span></td></tr>
+              </table>
+            </div>
+            <div>
+              <div class="card panel">
+                <div class="panel-h"><h3>Activité récente</h3></div>
+                <div class="feed">
+                  <div><span class="ico"><svg class="i i-sm"><use href="#i-userplus"/></svg></span><div>Nouvelle inscription · Génération Daniel<small>il y a 4 min</small></div></div>
+                  <div><span class="ico gold"><svg class="i i-sm"><use href="#i-qr"/></svg></span><div>Affiche A5 générée · Culte de Noël<small>il y a 1 h · Responsable culte principal</small></div></div>
+                  <div><span class="ico ok"><svg class="i i-sm"><use href="#i-download"/></svg></span><div>Liste exportée · Jeunesse<small>hier · inscrit au journal d’audit</small></div></div>
+                </div>
+              </div>
+              <div class="card panel roles">
+                <div class="panel-h"><h3>Qui voit quoi ?</h3></div>
+                <div class="r"><span class="avatar gold">DI</span>Direction<b>Tout</b></div>
+                <div class="r"><span class="avatar">RJ</span>Responsable Jeunesse<b>Jeunesse</b></div>
+                <div class="r"><span class="avatar">GD</span>Responsable Génération Daniel<b>Génération Daniel</b></div>
+                <div class="r"><span class="avatar">AC</span>Accueil<b>Consulte les inscrits</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="mq-foot">Maquette · chiffres d’exemple.</div>
+</body>
+</html>

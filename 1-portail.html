@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette 1 : « Nos plateformes »</title>
+<link rel="stylesheet" href="maquettes.css">
+<style>
+  .site-head { display: flex; align-items: center; gap: 14px; padding: 14px 40px; background: var(--card); }
+  .site-head img { width: 52px; height: 52px; object-fit: contain; }
+  .site-head .name { font-family: var(--display); font-size: 20px; color: var(--plum-800); font-weight: 700; line-height: 1.05; }
+  .site-head .name small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); font-weight: 800; }
+  .site-head nav { margin-left: auto; display: flex; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--ink); align-items: center; }
+  .site-head nav .on { color: var(--plum-600); position: relative; }
+  .site-head nav .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; border-radius: 3px; background: var(--gold-500); }
+  .hero { position: relative; height: 440px; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,7,36,.96) 0%, rgba(42,10,51,.82) 42%, rgba(59,13,69,.25) 100%); }
+  .hero-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; padding: 0 48px; }
+  .hero h1 { color: #fff; font-size: 58px; margin: 10px 0 14px; }
+  .hero h1 em { font-style: italic; color: var(--gold-400); }
+  .hero p { color: #E6D8EA; font-size: 17px; margin: 0 0 24px; max-width: 520px; }
+  .hero .eyebrow { color: var(--gold-400); }
+  .hero-ctas { display: flex; gap: 12px; }
+  .glass { justify-self: end; width: 372px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); border-radius: 20px; padding: 20px; color: #fff; }
+  .glass h3 { color: #fff; font-size: 19px; margin-bottom: 4px; }
+  .glass p { font-size: 13px; color: #E6D8EA; margin: 0 0 12px; }
+  .sub { display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.08); margin-top: 6px; white-space: nowrap; }
+  .sub b { color: var(--gold-400); }
+  .band { position: relative; z-index: 3; margin: -46px 40px 0; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+  .band > div { display: flex; align-items: center; gap: 14px; padding: 20px 24px; }
+  .band > div + div { border-left: 1px solid var(--line); }
+  .band .kpi-ico { width: 46px; height: 46px; border-radius: 14px; }
+  .band b { display: block; color: var(--ink); font-size: 15px; }
+  .band span { font-size: 13px; }
+  .sect { padding: 34px 40px 6px; }
+  .sect-h { display: flex; align-items: end; justify-content: space-between; margin-bottom: 16px; }
+  .sect-h h2 { font-size: 30px; }
+  .sect-h a { font-weight: 700; font-size: 14px; color: var(--plum-600); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .next { display: grid; grid-template-columns: 300px 1fr auto; overflow: hidden; }
+  .next > img { width: 100%; height: 100%; object-fit: cover; min-height: 170px; }
+  .next-body { padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .next-body h3 { font-size: 26px; }
+  .meta { display: flex; gap: 18px; font-size: 14px; color: var(--body); font-weight: 600; flex-wrap: wrap; }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta .i { color: var(--plum-500); }
+  .next-cta { padding: 22px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-left: 1px dashed var(--line); }
+  .next-cta img { width: 96px; height: 96px; }
+  .next-cta small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pf { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .pf:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .pf-img { position: relative; height: 170px; }
+  .pf-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pf-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,7,36,0) 40%, rgba(30,7,36,.75)); }
+  .pf-img .pill { position: absolute; z-index: 2; left: 14px; bottom: 12px; background: rgba(255,255,255,.92); color: var(--plum-800); }
+  .pf-img .tag { position: absolute; z-index: 2; right: 12px; top: 12px; left: auto; bottom: auto; background: var(--plum-800); color: #fff; }
+  .pf-img .tag.pill-gold { background: var(--gold-400); color: var(--plum-950); }
+  .pf-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .pf-body h3 { font-size: 22px; }
+  .pf-body p { margin: 0; font-size: 14px; }
+  .pf-body .go { margin-top: auto; padding-top: 6px; font-weight: 800; font-size: 13.5px; color: var(--plum-600); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .site-foot { margin-top: 34px; background: linear-gradient(135deg, var(--plum-900), var(--plum-950)); color: #CDB9D3; padding: 26px 40px; display: flex; align-items: center; gap: 16px; font-size: 13px; }
+  .site-foot img { width: 56px; height: 56px; object-fit: contain; }
+  .site-foot b { color: #fff; font-family: var(--display); font-size: 17px; display: block; }
+  .site-foot .links { margin-left: auto; display: flex; gap: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<div class="mq-bar"><img src="img/logo-md-320.png" alt=""><span class="mq-tag">Maquette 1/6</span><b>« Nos plateformes » sur le site principal</b><nav><a href="index.html"><svg class="i i-sm"><use href="#i-blocks"/></svg>Sommaire</a><a href="2-pages-maisons.html">Suivante<svg class="i i-sm"><use href="#i-arrow"/></svg></a></nav></div>
+
+<div class="mq-intro">
+  <div>
+    <div class="eyebrow">Site principal · lamaisondeladestinee.org</div>
+    <h1>Une rubrique qui mène à chaque maison</h1>
+    <p>Le site principal garde son identité. On y ajoute « Nos plateformes » : chaque maison, chaque programme, avec sa propre adresse et le prochain rendez-vous à l’affiche. Destiny Care n’y figure pas : c’est un outil interne.</p>
+  </div>
+  <span class="mq-note"><svg class="i i-sm"><use href="#i-sparkle"/></svg>Photos et textes d’exemple</span>
+</div>
+
+<div class="stage">
+  <div class="browser">
+    <div class="browser-top"><i></i><i></i><i></i><div class="browser-url"><svg class="i"><use href="#i-lock"/></svg>https://<b>lamaisondeladestinee.org</b>/nos-plateformes</div></div>
+    <div class="site-head">
+      <img src="img/logo-md-320.png" alt="Logo La Maison de la Destinée">
+      <div class="name"><small>Église</small>La Maison de la Destinée</div>
+      <nav><span>Accueil</span><span>L’église</span><span class="on">Nos plateformes</span><span>Événements</span><span>Contact</span><a class="btn btn-gold btn-sm" href="4-inscription-generation-daniel.html">S’inscrire</a></nav>
+    </div>
+
+    <div class="hero">
+      <img src="img/louange.jpg" alt="">
+      <div class="hero-in">
+        <div>
+          <div class="eyebrow">Un seul domaine, plusieurs maisons</div>
+          <h1>Trouvez <em>votre</em> maison</h1>
+          <p>Chaque culte et chaque programme de l’église a désormais sa propre adresse, sous un même nom. Découvrez-les, et inscrivez-vous en un instant depuis votre téléphone.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#maisons">Découvrir les maisons<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="4-inscription-generation-daniel.html"><svg class="i"><use href="#i-calendar"/></svg>Prochain rendez-vous</a></div>
+        </div>
+        <div class="glass">
+          <h3>Une seule adresse</h3>
+          <p>Toutes les maisons sous lamaisondeladestinee.org</p>
+          <div class="sub"><svg class="i i-sm"><use href="#i-globe"/></svg><b>jeunesse</b>.lamaisondeladestinee.org</div>
+          <div class="sub"><svg class="i i-sm"><use href="#i-globe"/></svg><b>english</b>.lamaisondeladestinee.org</div>
+          <div class="sub"><svg class="i i-sm"><use href="#i-globe"/></svg><b>gospel-impact</b>.lamaisondeladestinee.org</div>
+          <div class="sub"><svg class="i i-sm"><use href="#i-globe"/></svg><b>registre</b>.lamaisondeladestinee.org</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div><span class="kpi-ico"><svg class="i i-lg"><use href="#i-church"/></svg></span><div><b>Cultes et programmes</b><span>Jeunesse, anglophones, Impact…</span></div></div>
+      <div><span class="kpi-ico gold"><svg class="i i-lg"><use href="#i-globe"/></svg></span><div><b>Une seule adresse</b><span>Facile à retenir, facile à partager</span></div></div>
+      <div><span class="kpi-ico ok"><svg class="i i-lg"><use href="#i-mobile"/></svg></span><div><b>Inscription en ligne</b><span>Depuis le téléphone, sans compte</span></div></div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h"><h2>Prochain rendez-vous</h2><a href="#">Tous les événements<svg class="i i-sm"><use href="#i-arrow"/></svg></a></div>
+      <div class="card next">
+        <img src="img/generation-daniel.jpg" alt="">
+        <div class="next-body">
+          <span class="pill pill-gold" style="align-self:flex-start"><svg class="i i-sm"><use href="#i-star"/></svg>Génération Daniel</span>
+          <h3>Culte des leaders et futurs décideurs</h3>
+          <div class="meta"><span><svg class="i i-sm"><use href="#i-calendar"/></svg>Dimanche 20 décembre 2026</span><span><svg class="i i-sm"><use href="#i-clock"/></svg>08h00 – 09h30</span><span><svg class="i i-sm"><use href="#i-briefcase"/></svg>La carrière comme champ de mission</span></div>
+        </div>
+        <div class="next-cta"><img src="img/qr-generation-daniel.svg" alt="QR code d’inscription"><a class="btn btn-plum btn-sm" href="4-inscription-generation-daniel.html">S’inscrire</a><small>ou scannez le code</small></div>
+      </div>
+    </div>
+
+    <div class="sect" id="maisons">
+      <div class="sect-h"><h2>Nos cultes</h2></div>
+      <div class="grid3">
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/new-wine.jpg" alt=""><span class="pill">newinechurch.org</span><span class="pill pill-dark tag">Site complet</span></div><div class="pf-body"><h3>New Wine</h3><p>L’église des jeunes adultes de la Maison de la Destinée.</p><span class="go">Visiter le site<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="2-pages-maisons.html" style="text-decoration:none"><div class="pf-img"><img src="img/jeunesse.jpg" alt=""><span class="pill">jeunesse.lamaisondeladestinee.org</span></div><div class="pf-body"><h3>Jeunesse</h3><p>Le culte de la jeunesse : horaires, lieu, contacts et inscriptions.</p><span class="go">Voir la page<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="2-pages-maisons.html" style="text-decoration:none"><div class="pf-img"><img src="img/english.jpg" alt=""><span class="pill">english.lamaisondeladestinee.org</span><span class="pill pill-gold tag">EN</span></div><div class="pf-body"><h3>English Service</h3><p>La communauté anglophone, avec sa page en anglais.</p><span class="go">See the page<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h"><h2>Nos programmes Impact</h2></div>
+      <div class="grid3">
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/destiny-impact.jpg" alt="" style="object-position:50% 25%"><span class="pill">destiny-impact.lamaisondeladestinee.org</span><span class="pill pill-dark tag">Site complet</span></div><div class="pf-body"><h3>Destiny Impact</h3><p>Révéler, former et propulser une génération d’Africains conscients de leur potentiel.</p><span class="go">Visiter le site<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/city-impact.jpg" alt="" style="object-position:50% 25%"><span class="pill">city-impact.lamaisondeladestinee.org</span><span class="pill pill-gold tag">Sur candidature</span></div><div class="pf-body"><h3>City Impact</h3><p>Le mentorat des pasteurs principaux, sur trois ans, en sessions à huis clos.</p><span class="go">Candidater<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="card pf" href="#" style="text-decoration:none"><div class="pf-img"><img src="img/gospel-impact.jpg" alt=""><span class="pill">gospel-impact.lamaisondeladestinee.org</span></div><div class="pf-body"><h3>Gospel Impact</h3><p>Le parcours missionnaire du disciple : Membre, Mentor, Ministre, Missionnaire.</p><span class="go">Découvrir<svg class="i i-sm"><use href="#i-arrow"/></svg></span></div></a>
+      </div>
+    </div>
+
+    <div class="site-foot"><img src="img/logo-md-320.png" alt=""><div><b>La Maison de la Destinée</b>Abidjan, Côte d’Ivoire</div><div class="links"><span>Nos plateformes</span><span>Confidentialité</span><span>Contact</span></div></div>
+  </div>
+</div>
+<div class="mq-foot">Maquette · photos Unsplash utilisées à titre d’illustration, à remplacer par les photos de l’église.</div>
+</body>
+</html>
