@@ -1,10 +1,10 @@
 Photos de l'église (fournies par Romuald Quenum) :
-- culte-principal.jpg, jeunesse.jpeg, new-wine.jpg, culte-anglophone.jpeg
+- culte-principal.jpg, jeunesse.jpeg, new-wine.jpg, culte-anglophone.jpeg, gd-image.jpg (Génération Daniel)
 Logos fournis : logo-md.png (La Maison de la Destinée), logo-destiny-impact.jpg (Destiny Impact).
 
 Photos d'illustration provisoires : Unsplash (licence Unsplash, utilisation libre), à remplacer par les photos de l'église.
 - louange.jpg : Andile Mnothoza — https://unsplash.com/photos/K5yNGK2Jw4w
-- generation-daniel.jpg : Iwaria Inc. — https://unsplash.com/photos/M7ALc3UuX_g
+- generation-daniel.jpg : Iwaria Inc. — https://unsplash.com/photos/M7ALc3UuX_g (plus utilisée, remplacée par gd-image.jpg)
 - gospel-impact.jpg : Rod Long — https://unsplash.com/photos/DRgrzQQsJDA
 - english.jpg : Annie Spratt — https://unsplash.com/photos/0cgpyigyIkM (plus utilisée, remplacée par culte-anglophone.jpeg)
 - city-impact.jpg : Olawale Munna — https://unsplash.com/photos/_ObjhzjnMmc (à remplacer par la couverture de la plaquette sur la multiplication)
